@@ -1,0 +1,12 @@
+{
+  "name": "publish-skill",
+  "version": "1.0.0",
+  "description": "Package one or more local Claude skills into a public GitHub repo that anyone can install, as a Claude Code plugin (/plugin marketplace add owner/repo) or into any agent with npx skills add owner/repo. Audits for secrets and company / personal data first, builds the repo layout (skills/<name>/, .cla",
+  "author": {
+    "name": "Vivek7038",
+    "url": "https://github.com/Vivek7038"
+  },
+  "homepage": "https://github.com/Vivek7038/publish-skill",
+  "repository": "https://github.com/Vivek7038/publish-skill",
+  "license": "MIT"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "vivek7038-publish-skill",
+  "description": "publish-skill by Vivek7038",
+  "owner": {
+    "name": "Vivek7038",
+    "url": "https://github.com/Vivek7038"
+  },
+  "plugins": [
+    {
+      "name": "publish-skill",
+      "source": "./",
+      "description": "Package one or more local Claude skills into a public GitHub repo that anyone can install, as a Claude Code plugin (/plugin marketplace add owner/repo) or into any agent with npx skills add owner/repo. Audits for secrets and company / personal data first, builds the repo layout (skills/<name>/, .cla"
+    }
+  ]
+}
