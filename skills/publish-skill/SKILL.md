@@ -1,6 +1,6 @@
 ---
 name: publish-skill
-version: 1.0.0
+version: 1.0.1
 description: "Package one or more local Claude skills into a public GitHub repo that anyone can install, as a Claude Code plugin (/plugin marketplace add owner/repo) or into any agent with npx skills add owner/repo. Audits for secrets and company / personal data first, builds the repo layout (skills/<name>/, .claude-plugin manifests, README, LICENSE), validates, test-installs, then commits and pushes with the right git identity. Use when the user says 'publish my skill', 'open source this skill', 'put this skill on GitHub', 'package my skills', 'make this skill installable', or triggers /publish-skill. Also for pushing an update to a skill repo made this way."
 ---
 
@@ -58,8 +58,10 @@ OpenCode and others), and a manual copy of `skills/<name>` into `~/.claude/skill
    remote (if the user has SSH host aliases per account, rewrite a pasted `git@github.com:Owner/repo.git` to
    `git@<alias>:Owner/repo.git`), `git add .`, `git status --short` shows only intended files,
    `git ls-remote origin` works. **Commit, push and repo creation need the user's explicit go-ahead in this
-   conversation** ("push it" in the request counts). If the repo doesn't exist, offer
-   `gh repo create <owner>/<repo> --public` (check `gh auth status` is the right account) and run it only on a yes.
+   conversation.** If the repo doesn't exist, offer `gh repo create <owner>/<repo> --public` (check `gh auth status`
+   is the right account) and run it only on a yes.
+   **Then stop: create the repo empty, give the user its URL, and wait.** Push only after they look and say go,
+   even if the request already said "push"; never create the repo and push in one step.
 7. **Report.** Repo URL, commit author line, what the audit found, the three install commands, and anything not
    verified.
 
